@@ -30,7 +30,7 @@ Examples use the intended public package name. The package is currently develope
 - **Astro content collections.** Use normal collection loaders. Scribble lets
   Astro reload after a source change and restores the local draft, cursor and
   scroll position. It also supports sites that render Markdown directly.
-- **Asks an existing agent session.** The quill app in Astro’s dev toolbar picks a
+- **Sends instructions to an existing agent session.** The quill app in Astro’s dev toolbar picks a
   Claude Code session (inbox socket) or Codex thread (`codex queue`). It never
   starts a new conversation and never guesses the destination from recent
   chats. Requests carry the verbatim instruction, clearly delimited, plus

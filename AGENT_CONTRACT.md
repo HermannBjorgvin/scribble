@@ -18,13 +18,13 @@ panel (Claude Code inbox socket, or `codex queue`). It contains:
 - the full request as JSON: `<stateDir>/requests/<id>.json` (the message
   gives the absolute path).
 
-For questions, feedback or discussion on any target, answer with `complete --message` without editing the file or proposing replacement text. The selected passage provides context; selecting it is not permission to rewrite it.
+Scribble sends editing instructions and page context to the existing parent agent session. Keep conversation and clarification in that session. Use the bridge for request status, proposed content and a concise completion summary. Only make changes requested by the user.
 
 When the user asks for changes:
 
 | `target.type` | Meaning | How to answer |
 | --- | --- | --- |
-| `post` | Whole post, from the main panel | Follow the instruction in the file, preserving unrelated edits and authorship, then complete; answer questions through complete without editing |
+| `post` | Whole post, from the main panel | Follow the instruction in the file, preserving unrelated edits and authorship, then complete |
 | `selection` | Selected prose (`quote.exact`, with `prefix`/`suffix`) | Propose a replacement |
 | `insertion` | A caret position between `prefix` and `suffix` | Propose text to insert |
 | `artifact` | A Mermaid diagram, figure, embed, raw HTML, comment or rule | Edit the source block in the file, then complete |
@@ -35,10 +35,9 @@ change nothing.
 
 ## How to answer
 
-Answer only through `respond.mjs` (`src/respond.mjs` in this package, also
+Report editing progress and results through `respond.mjs` (`src/respond.mjs` in this package, also
 the `scribble-respond` bin). Every request message spells out the exact
-command, including `--state <stateDir>`. The page shows nothing else, and it
-never infers progress from your chat output.
+command, including `--state <stateDir>`. The page shows these updates and never infers progress from your chat output. Discussion continues in the parent session.
 
 ```sh
 respond.mjs --state DIR <id> ack [--message TEXT]

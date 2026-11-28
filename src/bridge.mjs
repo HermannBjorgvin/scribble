@@ -219,15 +219,14 @@ export function createBridge({ stateDir, store, adapters, repoRoot, render = (so
       lines.push(`Full request: ${requestFile(record.id)}`);
     }
     const contextEnd = lines.length;
-    lines.push('', 'Respond only through the editor bridge (the page shows nothing else):');
+    lines.push('', 'Report editing progress and results through the editor bridge:');
     if (record.kind === 'handshake') lines.push(`- ${respond} ack --message "connected"`);
     else {
       lines.push(`- Acknowledge first: ${respond} ack`);
-      lines.push(`- For questions, feedback or discussion, reply with ${respond} complete --message "<your answer>". Do not change the file or propose replacement text unless the user asks for changes.`);
+      lines.push('- This request comes from an editing interface connected to the parent agent session. Keep discussion and clarification in that session; use the bridge for status, proposals and a concise completion summary.');
       if (target.type === 'post')
         lines.push(
-          `- If changes are requested, read the current file and carry out the instruction in ${relative}. Preserve unrelated edits and existing authorship; attribute new or reworded text accurately. Then: ${respond} complete --message "<what changed or your answer>"`,
-          '  For a question, answer through complete without changing the file.'
+          `- If changes are requested, read the current file and carry out the instruction in ${relative}. Preserve unrelated edits and existing authorship; attribute new or reworded text accurately. Then: ${respond} complete --message "<what changed>"`
         );
       else if (target.type === 'artifact' || target.type === 'field')
         lines.push(

@@ -12,14 +12,14 @@ In my mind this builds trust and if you don't include any AI disclosure on your 
 
 ## Editing
 
-Click into a paragraph to write. Select a passage to ask your agent a question, challenge an assumption or explore an idea together. If you ask for new wording, you can accept or reject it on the page.
+Click into a paragraph to write, or select text and tell your agent what to change. Place the cursor where you want it to add text, a chart or another element. Proposed additions and replacements appear on the page for you to accept or reject.
 
-Use the main panel to discuss the whole post. Replies appear in the request history; requests to change the post let the agent edit its file.
+Instructions go to your existing Claude Code or Codex session, where the conversation continues. The main panel sends instructions for the whole post and shows request progress.
 
 Drafts are saved in the browser tab. **Save** or **Ctrl/⌘ S** writes the Markdown file.
 **Preview** saves and opens the page without editing controls, so you can try interactive content. Uncheck **Preview** to return to editing.
 
-<img src="./docs/assets/editing.jpg" width="760" alt="Close-up of the formatting tools and agent prompt: What assumptions am I making? Help me think them through." />
+<img src="./docs/assets/editing.jpg" width="760" alt="Close-up of the formatting tools and agent prompt: Add a diagram comparing routes by distance, hills and places to stop." />
 
 An agent can propose diagrams, HTML or interactive elements at your cursor, too.
 You review them in the article before accepting. Proposal previews don't run scripts;

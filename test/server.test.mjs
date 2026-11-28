@@ -233,6 +233,6 @@ test('whole-post requests deliver the saved source with a post-wide instruction,
   assert.equal(record.context.source, fixturePost);
   assert.equal(record.target.type, 'post');
   assert.match(deliveries[0], /Target: the whole post/);
-  assert.match(deliveries[0], /For a question, answer through complete without changing the file/);
+  assert.match(deliveries[0], /Keep discussion and clarification in that session/);
   assert.doesNotMatch(deliveries[0], /Propose Markdown that replaces the selected text/);
 });
