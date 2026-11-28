@@ -1,0 +1,455 @@
+/* Local editor chrome. Article typography stays the site's own. */
+.ProseMirror {
+  outline: none;
+  /* Keep the site's text rendering (Tiptap's base CSS disables ligatures). */
+  font-variant-ligatures: normal;
+  font-feature-settings: normal;
+}
+.ProseMirror .md-softbreak {
+  white-space: normal;
+}
+.ProseMirror ul[data-tight] > li > p,
+.ProseMirror ol[data-tight] > li > p {
+  margin: 0;
+}
+.ProseMirror .editor-rich {
+  white-space: normal;
+  cursor: default;
+  border-radius: 2px;
+  outline-offset: 6px;
+}
+.ProseMirror .editor-rich:hover {
+  outline: 1px dashed var(--line);
+}
+.ProseMirror .editor-rich.is-selected,
+.ProseMirror .editor-rich.ProseMirror-selectednode {
+  outline: 2px solid var(--muted);
+}
+.ProseMirror .editor-comment {
+  font: 0.75rem/1.4 system-ui, sans-serif;
+  color: var(--muted);
+  border-left: 2px dotted var(--line);
+  padding: 0 0 0 0.5em;
+  margin: 0 0 1.2em;
+}
+.ProseMirror .h-pending {
+  text-decoration: underline wavy var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.ProseMirror .h-pending-point::after {
+  content: '✦';
+  color: var(--muted);
+  font-size: 0.75em;
+  vertical-align: super;
+}
+.ProseMirror-gapcursor:after {
+  border-top-color: var(--fg);
+}
+
+.h-editor-ui {
+  font: 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--fg);
+}
+.h-editor-ui button,
+.h-editor-ui input,
+.h-editor-ui select,
+.h-editor-ui textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+.h-editor-ui button {
+  cursor: pointer;
+}
+.h-editor-ui button:hover:not(:disabled) {
+  background: var(--surface);
+}
+.h-editor-ui button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.h-editor-ui button[aria-pressed='true'] {
+  background: var(--surface);
+  border-color: var(--muted);
+}
+.h-editor-ui .h-link {
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  background: none;
+}
+.h-muted {
+  color: var(--muted);
+}
+.h-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.h-row[hidden],
+.h-group[hidden] {
+  display: none;
+}
+
+.h-indicator {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.75;
+  font-size: 12px !important;
+}
+.h-indicator:hover,
+.h-indicator[aria-expanded='true'] {
+  opacity: 1;
+}
+.h-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6a6;
+}
+.h-dot[data-state='unsaved'],
+.h-dot[data-state='saving'] {
+  background: #c90;
+}
+.h-dot[data-state='conflict'],
+.h-dot[data-state='error'] {
+  background: #c33;
+}
+.h-panel {
+  position: fixed;
+  top: 42px;
+  right: 12px;
+  z-index: 1000;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100vh - 60px);
+  overflow: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+  padding: 10px 12px;
+}
+.h-panel-head {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 6px;
+}
+.h-section {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  display: grid;
+  gap: 6px;
+}
+.h-section p {
+  margin: 0;
+}
+.h-panel input[type='text'] {
+  flex: 1;
+  min-width: 0;
+  font-family: monospace, monospace;
+  font-size: 12px;
+}
+.h-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 8px;
+  margin: 0;
+}
+.h-facts dt {
+  color: var(--muted);
+}
+.h-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.h-state-conflict,
+.h-state-error {
+  color: #f9c4d7;
+  font-weight: bold;
+}
+.h-conflict {
+  border: 1px solid #b33e66;
+  border-radius: 8px;
+  padding: 12px;
+  color: #f9c4d7;
+}
+.h-requests {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.h-agent-note {
+  font-style: italic;
+}
+
+.h-toolbar,
+.h-rich-handle,
+.h-ask,
+.h-proposal,
+.h-toast {
+  position: fixed;
+  z-index: 1001;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.1);
+  padding: 4px;
+}
+.h-toolbar {
+  display: grid;
+  gap: 4px;
+}
+.h-toolbar[hidden],
+.h-rich-handle[hidden],
+.h-ask[hidden],
+.h-proposal[hidden],
+.h-toast[hidden] {
+  display: none;
+}
+.h-group {
+  display: flex;
+  gap: 2px;
+}
+.h-fmt {
+  min-width: 26px;
+}
+.h-fmt-bold {
+  font-weight: bold !important;
+}
+.h-fmt-italic {
+  font-style: italic !important;
+}
+.h-fmt-strike {
+  text-decoration: line-through;
+}
+.h-author::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  vertical-align: baseline;
+}
+.h-author[data-kind='reworded']::before,
+.h-kind-reworded {
+  background: var(--gray) !important;
+}
+.h-author[data-kind='mixed']::before,
+.h-kind-mixed {
+  background: var(--yellow) !important;
+}
+.h-author[data-kind='agent']::before,
+.h-kind-agent {
+  background: var(--blue) !important;
+}
+.h-rich-handle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px 3px 8px;
+  font-size: 12px;
+}
+.h-ask,
+.h-proposal {
+  width: min(420px, calc(100vw - 24px));
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+}
+.h-ask textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+.h-preview {
+  max-height: 40vh;
+  overflow: auto;
+  font: 15px/1.6 inherit;
+  border-left: 2px solid var(--line);
+  padding-left: 8px;
+}
+.h-preview p:last-child {
+  margin-bottom: 0;
+}
+.h-toast {
+  bottom: 16px;
+  right: 16px;
+  padding: 6px 10px;
+  max-width: min(420px, calc(100vw - 32px));
+}
+.h-editor-failed {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  font: 12px system-ui, sans-serif;
+  color: #c33;
+}
+
+/* Below this width a typical site header reaches the top-right corner, so the
+   indicator and its panel move to the bottom right instead of covering the
+   page's navigation. */
+@media (max-width: 1280px) {
+  .h-indicator {
+    top: auto;
+    bottom: 12px;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .h-panel {
+    top: auto;
+    bottom: 46px;
+  }
+  .h-toast {
+    bottom: 48px;
+  }
+  .h-editor-failed {
+    top: auto;
+    bottom: 12px;
+  }
+}
+
+/* A single contextual surface holds formatting and the agent prompt. */
+/* Editor chrome follows Astro's dev-toolbar palette. These tokens are local to
+   Scribble; the article and optional published-reader styles are independent. */
+.h-editor-ui {
+  --bg: #13151a;
+  --fg: #f3f4f6;
+  --line: #343841;
+  --surface: #1b1e24;
+  --muted: #aeb3bf;
+  --gray: #3d414c;
+  --yellow: #554822;
+  --blue: #293e53;
+  --accent: #343841;
+  --accent-hover: #414756;
+  --focus: #bfc6d4;
+  color-scheme: dark;
+}
+.h-editor-ui, .h-editor-ui * { box-sizing: border-box; }
+.h-editor-ui button { min-height: 32px; padding: 5px 10px; background: #343841; border-color: #474e5e; }
+.h-editor-ui button:hover:not(:disabled) { background: #414756; border-color: #697185; }
+.h-editor-ui :is(input, textarea, select) { background: var(--surface); border-color: #626a7c; border-radius: 6px; padding: 7px 10px; }
+.h-editor-ui :is(input, textarea)::placeholder { color: #a1a6b3; opacity: 1; }
+.h-editor-ui button:disabled { opacity: .45; }
+.h-editor-ui button.h-primary, .h-editor-ui button.h-send { background: var(--accent); border-color: #474e5e; color: #fff; }
+.h-editor-ui button.h-primary:hover:not(:disabled), .h-editor-ui button.h-send:hover:not(:disabled) { background: var(--accent-hover); border-color: #697185; }
+.h-editor-ui :is(button, input, textarea, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.h-dock .h-indicator { position: static; opacity: 1; }
+.h-dock .h-indicator[hidden] { display: none; }
+.h-ask { padding: 12px; gap: 10px; border-radius: 10px; box-shadow: 0 8px 32px rgb(0 0 0 / 0.18); max-height: calc(100dvh - 24px); overflow: auto; }
+.h-ask .h-toolbar { position: static; border: 0; box-shadow: none; padding: 0; background: transparent; }
+.h-ask .h-toolbar .h-row { gap: 6px; }
+.h-ask textarea { min-height: 66px; padding: 9px 10px; border-radius: 6px; line-height: 1.5; }
+.h-prompt-heading, .h-prompt-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.h-editor-ui .h-close { border: 0; background: transparent; font-size: 20px; line-height: 1; padding: 0 6px; }
+.h-rich-handle { pointer-events: none; }
+.h-reword[hidden] { display: none; }
+@media (max-width: 1280px) {
+  .h-dock { top: auto; bottom: 12px; }
+}
+
+.ProseMirror .h-context-selection { background: Highlight; color: HighlightText; }
+
+.h-author { display: inline-flex; align-items: center; position: relative; }
+.h-author::before { position: absolute; left: 9px; pointer-events: none; margin: 0; }
+.h-editor-ui .h-author select { min-height: 30px; padding-left: 24px; max-width: 240px; }
+
+.h-rich-preview { display: block; width: 100%; height: 240px; border: 1px solid var(--h-border, #888); border-radius: 6px; background: white; }
+.h-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; }
+
+/* Proposal widgets are editor decorations, not part of the saved document. */
+.h-proposal.h-inline-proposal { position: relative; z-index: auto; width: 100%; box-sizing: border-box; margin: 16px 0; padding: 16px; border: 1px solid var(--muted); box-shadow: none; white-space: normal; cursor: default; }
+.h-inline-proposal .h-preview { max-height: none; border-left: 0; padding-left: 0; }
+.h-inline-proposal .h-rich-preview { height: min(560px, 70vh); }
+
+/* Connection panel: current work first, diagnostics on demand. */
+.h-panel-head { flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.h-panel-title { margin: 0; color: #fff; font: 600 18px/1.2 ui-sans-serif, system-ui, sans-serif; }
+.h-panel-head p { margin: 0; }
+.h-section { gap: 8px; padding: 8px 0; }
+.h-section-title { margin: 0; color: #fff; font: 600 16px/1.4 ui-sans-serif, system-ui, sans-serif; }
+.h-connection-summary, .h-request-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.h-status-badge { display: inline-block; font-size: 12px; color: var(--muted); }
+.h-disclosure summary { width: fit-content; cursor: pointer; color: #bfc1c9; font-size: 13px; padding: 4px 0; }
+.h-disclosure summary:hover { color: #fff; }
+.h-disclosure summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+.h-disclosure-body { display: grid; gap: 12px; padding: 12px 0 4px; }
+.h-connection-form { display: grid; gap: 12px; }
+.h-field { display: grid; gap: 6px; }
+.h-field > span { color: var(--muted); font-size: 12px; font-weight: 500; }
+.h-field input, .h-field select { width: 100%; }
+.h-facts { grid-template-columns: minmax(70px,max-content) minmax(0,1fr); gap: 8px 16px; font-size: 12px; }
+.h-requests { gap: 0; }
+.h-request { display: grid; gap: 5px; padding: 10px 2px; border-bottom: 1px solid var(--line); background: transparent; }
+.h-request:last-child { border-bottom: 0; }
+.h-request p { margin: 0; overflow-wrap: anywhere; }
+.h-request-instruction { color: #fff; }
+.h-request-meta { justify-content: flex-start; gap: 8px; color: var(--muted); font-size: 12px; }
+.h-request-meta time::before { content: "·"; margin-right: 8px; }
+.h-request[data-status="proposal"] .h-request-status { color: var(--focus); }
+.h-request[data-status="failed"] .h-request-status { color: #f9c4d7; }
+.h-request button { justify-self: start; }
+.h-agent-note { font-style: normal; color: #bfc1c9; white-space: pre-wrap; }
+.h-panel > .h-disclosure { padding-bottom: 6px; }
+.h-ask { padding: 10px; gap: 8px; border-radius: 10px; box-shadow: 0 12px 32px #0005; }
+.h-ask .h-fmt, .h-editor-ui .h-close { background: transparent; border-color: transparent; }
+.h-ask .h-fmt:hover:not(:disabled), .h-editor-ui .h-close:hover:not(:disabled) { background: #343841; }
+.h-ask .h-fmt[aria-pressed='true'] { background: #343841; border-color: #697185; }
+.h-prompt-footer { padding-top: 0; justify-content: flex-end; }
+.h-prompt-footer .h-reword { margin-right: auto; }
+.h-prompt-tools { display: flex; gap: 4px; align-items: flex-start; }
+.h-prompt-tools .h-toolbar { flex: 1; min-width: 0; }
+.h-prompt-tools .h-close { margin-left: auto; }
+.h-prompt-tools .h-fmt { min-width: 24px; padding-inline: 5px; }
+.h-prompt-tools .h-author { flex: 1; min-width: 0; }
+.h-prompt-tools .h-author select { width: 100%; max-width: none; font-size: 12px; }
+.h-prompt-tools .h-toolbar .h-row { flex-wrap: nowrap; gap: 4px; }
+.h-history { position: relative; border-top: 1px solid var(--line); margin-top: 2px; }
+.h-history-scroll { overflow: auto; max-height: min(360px, calc(100dvh - 230px)); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #474e5e transparent; padding-right: 5px; }
+.h-history-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.h-history::after { content: ''; position: absolute; inset: auto 0 0; height: 18px; pointer-events: none; background: linear-gradient(transparent, var(--bg)); opacity: 0; }
+.h-history[data-overflow='true']::after { opacity: 1; }
+.h-editor-ui .h-load-more { display: block; margin: 8px auto 16px; background: transparent; }
+.h-request-instruction { font-size: 13px; line-height: 1.5; }
+
+@media (forced-colors: active) {
+  .h-editor-ui { --bg: Canvas; --fg: CanvasText; --muted: CanvasText; --line: ButtonBorder; --surface: Canvas; --focus: Highlight; }
+  .h-editor-ui :is(button, input, select, textarea) { forced-color-adjust: auto; }
+}
+
+.h-panel-head .h-settings-button { display: inline-flex; align-items: center; justify-content: center; width: 28px; min-height: 28px; padding: 5px; background: transparent; border-color: transparent; color: var(--muted); }
+.h-settings-button astro-dev-toolbar-icon { display: block; width: 16px; height: 16px; }
+.h-agent-summary { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.h-agent-summary::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #a6ce94; }
+.h-agent-summary[data-state='offline']::before { background: #d7af60; }
+.h-connection-settings { display: grid; gap: 10px; padding-top: 8px; }
+.h-connection-settings > p { margin: 0; font-size: 12px; }
+
+.h-panel-prompt { display: flex; align-items: stretch; gap: 6px; margin: 8px 0 12px; }
+.h-panel-prompt textarea { width: 100%; min-height: 64px; resize: vertical; box-sizing: border-box; }
+.h-panel:has(.h-panel-prompt) .h-history-scroll { max-height: min(300px, calc(100dvh - 350px)); }
+
+.h-request-answer { margin: 0; color: var(--muted); white-space: pre-wrap; font-size: 13px; line-height: 1.5; }
+
+.h-panel-prompt:last-child { margin-bottom: 0; }
+
+.h-prompt-input { display: flex; align-items: stretch; gap: 6px; }
+.h-prompt-input textarea, .h-panel-prompt textarea { flex: 1; min-width: 0; }
+.h-editor-ui button.h-send-icon { flex: 0 0 32px; width: 32px; height: auto; display: inline-flex; align-items: center; justify-content: center; padding: 6px; background: var(--accent); border-color: #474e5e; color: var(--fg); }
+.h-editor-ui button.h-send-icon:hover:not(:disabled) { background: var(--accent-hover); border-color: #697185; }
+.h-send-icon svg { width: 20px; height: 20px; }
+.h-prompt-footer:has(.h-reword[hidden]) { display: none; }

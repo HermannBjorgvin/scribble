@@ -1,0 +1,6 @@
+/* Slotted content uses the toolbar's public window component. */
+astro-dev-toolbar-window { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 96px); padding: 16px; }
+.h-toolbar-panel { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #474e5e transparent; }
+.h-toolbar-panel .h-panel { position: static; width: auto; max-width: none; max-height: none; border: 0; box-shadow: none; padding: 0; background: transparent; color: inherit; }
+.h-toolbar-panel input { min-width: 0; max-width: 100%; }
+.h-toolbar-panel .h-request { overflow-wrap: anywhere; }

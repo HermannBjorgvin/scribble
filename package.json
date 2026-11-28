@@ -1,0 +1,83 @@
+{
+  "name": "@hermannbjorgvin/scribble",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only in-place Markdown editor for Astro sites, with authorship marks and an agent bridge for existing Claude Code / Codex sessions.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./client": "./src/client/index.js",
+    "./markers": "./src/segments.mjs",
+    "./markdown": "./src/markdown.mjs",
+    "./internal/*": "./src/*",
+    "./authorship": "./src/authorship/render.mjs",
+    "./authorship/client": "./src/authorship/client.js",
+    "./authorship/styles.css": "./src/authorship/styles.css",
+    "./AuthorshipControl.astro": "./src/authorship/AuthorshipControl.astro"
+  },
+  "bin": {
+    "scribble-respond": "./src/respond.mjs"
+  },
+  "files": [
+    "src",
+    "docs",
+    "AGENT_CONTRACT.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "lint": "eslint src test examples/basic/src/lib examples/basic/astro.config.mjs",
+    "dev:example": "cd examples/basic && astro dev",
+    "build:example": "cd examples/basic && astro build"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.0"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "markdown-it-container": "^4.0.0",
+    "@tiptap/core": "~3.34.0",
+    "@tiptap/extension-blockquote": "~3.34.0",
+    "@tiptap/extension-bold": "~3.34.0",
+    "@tiptap/extension-code": "~3.34.0",
+    "@tiptap/extension-document": "~3.34.0",
+    "@tiptap/extension-hard-break": "~3.34.0",
+    "@tiptap/extension-heading": "~3.34.0",
+    "@tiptap/extension-italic": "~3.34.0",
+    "@tiptap/extension-link": "~3.34.0",
+    "@tiptap/extension-list": "~3.34.0",
+    "@tiptap/extension-paragraph": "~3.34.0",
+    "@tiptap/extension-strike": "~3.34.0",
+    "@tiptap/extension-text": "~3.34.0",
+    "@tiptap/extensions": "~3.34.0",
+    "@tiptap/pm": "~3.34.0",
+    "node-diff3": "^4.0.0",
+    "jsdom": "~22.1.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "keywords": [
+    "astro-integration",
+    "markdown",
+    "editor",
+    "authorship"
+  ],
+  "devDependencies": {
+    "astro": "7.4.13",
+    "eslint": "9.36.0",
+    "@eslint/js": "9.36.0",
+    "globals": "15.15.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/HermannBjorgvin/scribble.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HermannBjorgvin/scribble/issues"
+  },
+  "homepage": "https://github.com/HermannBjorgvin/scribble#readme"
+}

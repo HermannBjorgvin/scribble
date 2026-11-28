@@ -1,0 +1,50 @@
+/* Optional reader styles. Override these variables on a common ancestor of
+   the article and control. No editor selectors or site-wide resets. */
+:where([data-scribble-authorship], .scribble-authorship-control, .scribble-authorship-tooltip) {
+  --_scribble-reworded: var(--scribble-reworded, #eeeeee);
+  --_scribble-mixed: var(--scribble-mixed, #fff0bb);
+  --_scribble-agent: var(--scribble-agent, #d9edff);
+  --_scribble-mark-text: var(--scribble-mark-text, #202020);
+}
+@media (prefers-color-scheme: dark) {
+  :where([data-scribble-authorship], .scribble-authorship-control, .scribble-authorship-tooltip) {
+    --_scribble-reworded: var(--scribble-reworded, #414141);
+    --_scribble-mixed: var(--scribble-mixed, #51451f);
+    --_scribble-agent: var(--scribble-agent, #263f56);
+    --_scribble-mark-text: var(--scribble-mark-text, #f3f3f3);
+  }
+}
+:where([data-scribble-authorship]) :is([data-provenance-kind='reworded'], [data-provenance-kind='mixed'], [data-provenance-kind='agent']) {
+  --scribble-mark: var(--_scribble-agent);
+  --scribble-line: dashed;
+}
+:where([data-scribble-authorship]) [data-provenance-kind='reworded'] { --scribble-mark: var(--_scribble-reworded); --scribble-line: solid; }
+:where([data-scribble-authorship]) [data-provenance-kind='mixed'] { --scribble-mark: var(--_scribble-mixed); --scribble-line: dotted; }
+:where([data-scribble-authorship]) :is([data-provenance-kind='agent'], [data-provenance-kind='mixed'], [data-provenance-kind='reworded']):is(.scribble-inspected, [data-show-authorship='true'] *, .scribble-authorship-context *) {
+  background: var(--scribble-mark);
+  color: var(--_scribble-mark-text);
+  text-decoration-line: underline;
+  text-decoration-style: var(--scribble-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  box-decoration-break: clone;
+}
+:where([data-scribble-authorship]) a :is([data-provenance-kind]) { color: inherit !important; }
+:where([data-scribble-authorship]) [data-scribble-inspectable]:focus-visible { outline: 2px solid currentColor; outline-offset: .3em; }
+.scribble-authorship-control { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5em 1em; font: inherit; }
+.scribble-authorship-control [hidden] { display: none; }
+.scribble-authorship-control label { cursor: pointer; }
+.scribble-authorship-control details { position: relative; }
+.scribble-authorship-control summary { cursor: pointer; }
+.scribble-authorship-control ul { list-style: none; padding: 0; }
+.scribble-authorship-control li { margin: .4em 0; }
+.scribble-swatch { display: inline-block; width: 1em; height: .85em; margin-inline-end: .5em; border: 1px solid currentColor; vertical-align: baseline; }
+.scribble-swatch[data-kind='agent'] { background: var(--_scribble-agent); border-bottom-style: dashed; }
+.scribble-swatch[data-kind='mixed'] { background: var(--_scribble-mixed); border-bottom-style: dotted; }
+.scribble-swatch[data-kind='reworded'] { background: var(--_scribble-reworded); }
+.scribble-authorship-tooltip { position: fixed; z-index: 10000; max-width: min(28rem, calc(100vw - 2rem)); padding: .55em .75em; border: 1px solid currentColor; border-radius: .35rem; background: Canvas; color: CanvasText; font: .875rem/1.5 system-ui,sans-serif; pointer-events: none; white-space: pre-line; }
+.scribble-authorship-tooltip[hidden] { display: none; }
+@media (forced-colors: active) {
+  :where([data-scribble-authorship]) [data-provenance-kind] { background: transparent !important; color: inherit !important; }
+  .scribble-swatch { forced-color-adjust: none; background: Canvas !important; }
+}

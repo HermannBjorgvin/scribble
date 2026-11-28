@@ -1,0 +1,6 @@
+---
+import { getCollection } from 'astro:content';
+const posts = await getCollection('posts');
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Scribble example</title></head><body><main><h1>Scribble example</h1><p>Open a post to edit it locally. The quill in Astro’s toolbar opens the agent connection panel.</p><ul>{posts.map(post => <li><a href={`/posts/${post.id}/`}>{post.data.title}</a></li>)}</ul></main></body></html>
+<style>:root {color-scheme:light dark;font:18px/1.7 system-ui}main{max-width:42rem;margin:3rem auto;padding:0 1.5rem}</style>

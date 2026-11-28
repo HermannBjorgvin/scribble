@@ -1,0 +1,28 @@
+---
+// Optional reader UI. Importing this component ships no editor or agent code.
+import './styles.css';
+interface Props {
+  target: string;
+  label?: string;
+  labels?: { reworded?: string; mixed?: string; agent?: string; human?: string };
+}
+const { target, label = 'Show AI disclosure', labels = {} } = Astro.props;
+---
+<div class="scribble-authorship-control" data-scribble-control data-target={target}>
+  <label hidden data-scribble-toggle><input type="checkbox" /> {label}</label>
+  <details>
+    <summary>Authorship key</summary>
+    <ul>
+      <li><span class="scribble-swatch" data-kind="reworded" aria-hidden="true"></span>{labels.reworded || 'Reworded by an agent'}</li>
+      <li><span class="scribble-swatch" data-kind="mixed" aria-hidden="true"></span>{labels.mixed || 'Written by an agent with human input'}</li>
+      <li><span class="scribble-swatch" data-kind="agent" aria-hidden="true"></span>{labels.agent || 'Written or generated entirely by an agent'}</li>
+    </ul>
+    <p>{labels.human || 'Verbatim human writing is unmarked.'}</p>
+    <p>Hover for details, or enable highlights to inspect paragraphs with the keyboard.</p>
+  </details>
+</div>
+<script>
+  import { initAuthorship } from './client.js';
+  initAuthorship();
+  document.addEventListener('astro:page-load', () => initAuthorship());
+</script>

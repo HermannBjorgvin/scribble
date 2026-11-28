@@ -1,0 +1,48 @@
+![Scribble](./docs/assets/scribble.png)
+
+# Scribble
+
+Scribble is an AI agent connected in-place editor for Astro. Designed with Markdown and Git in mind. You edit the rendered page, and Scribble saves the changes to the `.md` file.
+
+It also allows you to select text or elements and send requests to the Claude Code or Codex session that started the astro dev server.
+
+Scribble also adds agent attribution, classifying the text you write as being either your writing, or the agent's or a mix of the two. This is my idea to allow me to be transparent in my writings if I want to include a snippet from an agent or have an agent generate a short piece of text or a diagram the reader can know what they are reading and how it was made.
+
+In my mind this builds trust and if you don't include any AI disclosure on your blog posts then people might still assume what you wrote was written by an agent.
+
+## Editing
+
+Click into a paragraph to edit it. The floating prompt opens beside your cursor; selecting text focuses it. **Reword** prepares a request for you to send. You can accept or reject the agent’s replacement on the page.
+
+The main panel has a prompt for the whole post. These requests let the agent edit the file directly; its reply appears in the request history.
+
+Drafts are saved in the browser tab. **Save** or **Ctrl/⌘ S** writes the Markdown file.
+**Preview** saves and opens the page without editing controls, so you can try interactive content. Uncheck **Preview** to return to editing.
+
+![A fictional gardening post with text selected and the formatting controls and agent prompt open.](./docs/assets/editing.png)
+
+An agent can propose diagrams, HTML or interactive elements at your cursor, too.
+You review them in the article before accepting. Proposal previews don't run scripts;
+use **Preview** to try the accepted result. Selecting an existing diagram or HTML
+block lets you ask the agent to edit its source.
+
+## AI & human authorship attribution
+
+Authorship labels apply to individual words or whole passages. Scribble marks typing as human writing and keeps the attribution attached to accepted agent suggestions. You can change a label.
+
+![A fictional post with a colour key: no highlight for original human wording, gray for AI rewording, yellow for AI writing with human input, and blue for entirely AI-generated text.](./docs/assets/authorship.jpg)
+
+These screenshots use a [sample post](./docs/example-post.md) with illustrative labels. Use the optional renderer, styles and `AuthorshipControl` component for reader-facing highlights and tooltips, or provide your own. [Authorship setup](./docs/authorship.md).
+
+## Setup
+
+Requires Astro 7.4 or newer. The package is local and has not been published to npm.
+
+Follow the [integration guide](./docs/integration.md#usage) to connect your Markdown renderer and configure the editable elements. Scribble automatically selects the agent session that started the dev server when its session ID is available. You can check the connection or choose another session in the quill app in Astro’s dev toolbar. The [agent contract](./AGENT_CONTRACT.md) documents how it receives requests and returns suggestions.
+
+## Local development
+
+Run `npm install`, then `npm run dev:example` to open the sample site.
+`npm test` runs the package tests; `npm run build:example` checks the production example.
+
+The toolbar quill is from [Feather](https://feathericons.com/), under the [MIT licence](./src/icons/LICENSE).

@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import AuthorshipControl from '@hermannbjorgvin/scribble/AuthorshipControl.astro';
+import { insertSourceMarkers } from '@hermannbjorgvin/scribble/markers';
+import { renderer } from '../../lib/renderer.mjs';
+export async function getStaticPaths() {
+  return (await getCollection('posts')).map(post => ({ params: { slug: post.id } }));
+}
+const post = (await getCollection('posts')).find(post => post.id === Astro.params.slug)!;
+const { html } = renderer.renderContent(post.body || '', {
+  authorship: post.data.authorship || 'human',
+  model: post.data.model,
+  transformTokens: import.meta.env.DEV ? insertSourceMarkers : undefined,
+});
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{post.data.title} · Scribble example</title></head>
+<body><main><a href="/">Scribble example</a><h1>{post.data.title}</h1><AuthorshipControl target="#post"/><article id="post" set:html={html}/></main></body></html>
+<style is:global>
+  :root { color-scheme: light dark; font: 18px/1.7 system-ui,sans-serif; background: light-dark(#faf9f6,#202020); color: light-dark(#292929,#eee); }
+  body { margin: 0; } main { max-width: 42rem; margin: 3rem auto; padding: 0 1.5rem; }
+  h1 { font-size: 2.2rem; line-height: 1.15; } h2 { line-height: 1.3; } a { color: light-dark(#245c90,#9ac9ef); }
+  article { margin-top: 2rem; } pre { overflow:auto; padding:1rem; background:light-dark(#eee,#303030); }
+</style>

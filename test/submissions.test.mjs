@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { createSubmissions } from '../src/submissions.mjs';
+import { tempSite } from './fixtures.mjs';
+
+const id = 'ff756913-cd67-48fa-a25b-53e40a1db249';
+const failedId = '63571128-e56e-4211-a229-7ee00f0ef230';
+test('Send receipts wait for completion, survive restart, and never replay a submission', async (t) => {
+  const site = tempSite();
+  t.after(site.cleanup);
+  const directory = path.join(site.stateDir, 'submissions');
+  const describe = (error) => ({ status: 422, body: { error: error.message } });
+  const receipts = createSubmissions(directory, describe);
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const sent = receipts.run(id, 'fixture-post', () => pending);
+  let read = false;
+  const waiting = receipts.read(id, 'fixture-post').then((result) => { read = true; return result; });
+  await Promise.resolve();
+  assert.equal(read, false);
+  release({ id: 'req-example', status: 'queued' });
+  await sent;
+  assert.equal((await waiting).result.id, 'req-example');
+  const restarted = createSubmissions(directory, describe);
+  assert.deepEqual(await restarted.read(id, 'fixture-post'), await waiting);
+  await assert.rejects(restarted.read(id, 'other'), /another post/);
+  await assert.rejects(restarted.run(id, 'fixture-post', () => assert.fail('must not deliver twice')), /already submitted/);
+  await assert.rejects(restarted.run(failedId, 'fixture-post', async () => { throw new Error('Rejected'); }), /Rejected/);
+  assert.equal((await restarted.read(failedId, 'fixture-post')).failure.status, 422);
+});

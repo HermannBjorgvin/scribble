@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createBridge } from '../src/bridge.mjs';
+import { createStore } from '../src/store.mjs';
+import { parsePost } from '../src/markdown.mjs';
+import { tempSite, fixturePost } from './fixtures.mjs';
+
+const thread = '00000000-0000-4000-8000-000000000001';
+test('rich proposals require acceptance, persist across restart and stay scoped to their post', async (t) => {
+  const site = tempSite({ 'fixture-post': fixturePost, other: fixturePost });
+  t.after(site.cleanup);
+  const store = createStore(site);
+  const bridge = createBridge({ ...site, store, repoRoot: site.root, env: { CODEX_THREAD_ID: thread }, adapters: { deliver: async () => ({ transport: 'queued' }) } });
+  let n = 0;
+  const propose = async (markdown) => {
+    const request = await bridge.send({ slug: 'fixture-post', revision: store.read('fixture-post').revision, instruction: 'Insert a demo', target: { type: 'insertion', path: [0], quote: { prefix: 'First ', exact: '', suffix: 'agent paragraph' } } });
+    const file = path.join(bridge.dirs.responses, `${++n}.json`);
+    fs.writeFileSync(file, JSON.stringify({ requestId: request.id, status: 'proposal', proposal: { markdown, kind: 'agent', model: 'Test model' } }));
+    bridge.ingest(file);
+    return bridge.readRequest(request.id);
+  };
+  for (const markdown of ['  <div class="demo">Indented HTML</div>\n', 'Intro\r\n\r\n<div>Windows newlines</div>\r\n', '<div class="demo">A rich proposal</div>', '```mermaid\nflowchart LR\n A --> B\n```', '```js\nconsole.log("Hello");\n```']) {
+    const request = await propose(markdown);
+    assert.equal(request.status, 'proposal');
+    assert.equal(request.proposal.fragment.inline, false);
+    assert.equal(Object.keys(request.proposal.fragment.rich).length, 1);
+    const base = store.read('fixture-post');
+    const doc = parsePost(base.source).body.doc;
+    doc.content[1].content.splice(1, 0, ...request.proposal.fragment.content);
+    await assert.rejects(store.save('fixture-post', { baseRevision: base.revision, doc }), /Unknown rich block/);
+    bridge.resolveProposal(request.id, 'accepted');
+    assert.equal(site.read(), base.source, 'accepting registers the source but does not write the article');
+    const restarted = createStore(site);
+    await restarted.save('fixture-post', { baseRevision: base.revision, doc });
+    assert.ok(site.read().includes(markdown.replace(/\r\n/g, '\n').trim()));
+    assert.match(site.read(), /::: agent Test model/);
+    const restored = parsePost(site.read());
+    assert.equal(restored.body.doc.content[1].type, 'authorshipSection');
+    assert.equal(restored.body.doc.content[1].attrs.kind, 'reworded');
+    assert.equal(restored.body.doc.content[1].content[1].attrs.kind, 'agent');
+    assert.equal(restored.body.doc.content.at(-1).content[0].text, 'Last paragraph.');
+    assert.ok(!JSON.stringify(restored.body.doc).includes('"text":":::'));
+    const other = restarted.read('other');
+    await assert.rejects(restarted.save('other', { baseRevision: other.revision, doc }), /Unknown rich block/);
+  }
+  const rejected = await propose('<aside>Reject this block</aside>');
+  bridge.resolveProposal(rejected.id, 'rejected');
+  const base = store.read('fixture-post');
+  const doc = parsePost(base.source).body.doc;
+  doc.content.push(...rejected.proposal.fragment.content);
+  await assert.rejects(store.save('fixture-post', { baseRevision: base.revision, doc }), /Unknown rich block/);
+  assert.equal(site.read(), base.source);
+  const prose = await propose('A **short** sentence.');
+  for (let i = 0; i < 10; i++) await bridge.send({ slug: 'other', kind: 'handshake' });
+  assert.ok(bridge.proposals('fixture-post').some((request) => request.id === prose.id));
+  assert.deepEqual(bridge.proposals('other'), []);
+  assert.equal(prose.proposal.fragment.inline, true);
+  assert.equal(prose.proposal.fragment.content[0].marks[0].attrs.kind, 'agent');
+});
