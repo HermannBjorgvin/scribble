@@ -170,7 +170,7 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
   }
 
   let panelSending = false;
-  const panelInstruction = h('textarea', { rows: 2, placeholder: 'Ask about this post…', 'aria-label': 'Instruction about this post', required: true });
+  const panelInstruction = h('textarea', { rows: 2, placeholder: 'What would you like to think through?', 'aria-label': 'Instruction about this post', required: true });
   panelInstruction.value = session.panelInstruction || '';
   panelInstruction.addEventListener('input', () => { session.panelInstruction = panelInstruction.value; session.persist(); });
   const panelSend = sendControl();
@@ -533,7 +533,7 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     const previous = session.prompt;
     const sameTarget = previous && previous.field === (editor.field || null) && previous.from === selection.from && previous.to === selection.to && previous.target?.srcId === target.srcId;
     const instruction = h('textarea', {
-      rows: 2, placeholder: 'Ask your agent…',
+      rows: 2, placeholder: 'Ask a question, explore an idea…',
       'aria-label': 'Instruction for the agent', required: true,
     });
     instruction.value = text ?? ((sameTarget || previous?.needsTarget) && previous?.target?.type !== 'post' ? previous.instruction : '');

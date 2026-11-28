@@ -223,19 +223,20 @@ export function createBridge({ stateDir, store, adapters, repoRoot, render = (so
     if (record.kind === 'handshake') lines.push(`- ${respond} ack --message "connected"`);
     else {
       lines.push(`- Acknowledge first: ${respond} ack`);
+      lines.push(`- For questions, feedback or discussion, reply with ${respond} complete --message "<your answer>". Do not change the file or propose replacement text unless the user asks for changes.`);
       if (target.type === 'post')
         lines.push(
-          `- Read the current file and carry out the instruction in ${relative}. Preserve unrelated edits and existing authorship; attribute new or reworded text accurately. Then: ${respond} complete --message "<what changed or your answer>"`,
+          `- If changes are requested, read the current file and carry out the instruction in ${relative}. Preserve unrelated edits and existing authorship; attribute new or reworded text accurately. Then: ${respond} complete --message "<what changed or your answer>"`,
           '  For a question, answer through complete without changing the file.'
         );
       else if (target.type === 'artifact' || target.type === 'field')
         lines.push(
-          `- ${target.type === 'artifact' ? 'Edit this source block' : `Edit the ${target.field} frontmatter value`} directly in ${relative}, change nothing else, then: ${respond} complete --message "<what changed>"`,
+          `- If changes are requested, ${target.type === 'artifact' ? 'edit this source block' : `edit the ${target.field} frontmatter value`} directly in ${relative}, change nothing else, then: ${respond} complete --message "<what changed>"`,
           '  The editor refreshes it in place and keeps the user’s unsaved prose.'
         );
       else
         lines.push(
-          `- Do not edit the file. Propose Markdown that replaces the ${target.type === 'insertion' ? 'insertion point' : 'selected text'}:`,
+          `- If changes are requested, do not edit the file. Propose Markdown that replaces the ${target.type === 'insertion' ? 'insertion point' : 'selected text'}:`,
           `  ${respond} propose --kind agent|mixed|reworded --model "<your model>" --file <markdown file>`,
           '  Markdown may include rich blocks (HTML, Mermaid, code, figures or embeds); keep supporting assets separate. The user previews and accepts or rejects it in the page. Wrap words kept verbatim from the user in <span data-author="human">…</span>.'
         );

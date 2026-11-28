@@ -12,14 +12,14 @@ In my mind this builds trust and if you don't include any AI disclosure on your 
 
 ## Editing
 
-Click into a paragraph to edit it. The floating prompt opens beside your cursor; selecting text focuses it. You can accept or reject the agent’s replacement on the page.
+Click into a paragraph to write. Select a passage to ask your agent a question, challenge an assumption or explore an idea together. If you ask for new wording, you can accept or reject it on the page.
 
-The main panel has a prompt for the whole post. These requests let the agent edit the file directly; its reply appears in the request history.
+Use the main panel to discuss the whole post. Replies appear in the request history; requests to change the post let the agent edit its file.
 
 Drafts are saved in the browser tab. **Save** or **Ctrl/⌘ S** writes the Markdown file.
 **Preview** saves and opens the page without editing controls, so you can try interactive content. Uncheck **Preview** to return to editing.
 
-<img src="./docs/assets/editing.jpg" width="760" alt="Close-up of the formatting tools and agent prompt: Shorten this sentence. Keep the casual tone." />
+<img src="./docs/assets/editing.jpg" width="760" alt="Close-up of the formatting tools and agent prompt: What assumptions am I making? Help me think them through." />
 
 An agent can propose diagrams, HTML or interactive elements at your cursor, too.
 You review them in the article before accepting. Proposal previews don't run scripts;

@@ -18,7 +18,9 @@ panel (Claude Code inbox socket, or `codex queue`). It contains:
 - the full request as JSON: `<stateDir>/requests/<id>.json` (the message
   gives the absolute path).
 
-Targets:
+For questions, feedback or discussion on any target, answer with `complete --message` without editing the file or proposing replacement text. The selected passage provides context; selecting it is not permission to rewrite it.
+
+When the user asks for changes:
 
 | `target.type` | Meaning | How to answer |
 | --- | --- | --- |
@@ -64,7 +66,7 @@ directory from the site's state directory, so the request will be reported as un
   The proposal appears inline beside its target with Accept and Reject controls,
   including after page reloads. Its preview is sandboxed and scripts are disabled.
   Accepted blocks render inline. The author can use **Preview** to save and run
-  the page without editing controls, then **Edit** to return. A site's
+  the page without editing controls, then uncheck **Preview** to return. A site's
   `mountRichBlock` hook can also initialize components inside the editor.
   Prefer external scripts or custom elements for
   interactive content, and scope styles to the component. Acceptance creates a
