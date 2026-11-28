@@ -354,10 +354,9 @@
 .h-ask .h-toolbar { position: static; border: 0; box-shadow: none; padding: 0; background: transparent; }
 .h-ask .h-toolbar .h-row { gap: 6px; }
 .h-ask textarea { min-height: 66px; padding: 9px 10px; border-radius: 6px; line-height: 1.5; }
-.h-prompt-heading, .h-prompt-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.h-prompt-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .h-editor-ui .h-close { border: 0; background: transparent; font-size: 20px; line-height: 1; padding: 0 6px; }
 .h-rich-handle { pointer-events: none; }
-.h-reword[hidden] { display: none; }
 @media (max-width: 1280px) {
   .h-dock { top: auto; bottom: 12px; }
 }
@@ -409,8 +408,6 @@
 .h-ask .h-fmt, .h-editor-ui .h-close { background: transparent; border-color: transparent; }
 .h-ask .h-fmt:hover:not(:disabled), .h-editor-ui .h-close:hover:not(:disabled) { background: #343841; }
 .h-ask .h-fmt[aria-pressed='true'] { background: #343841; border-color: #697185; }
-.h-prompt-footer { padding-top: 0; justify-content: flex-end; }
-.h-prompt-footer .h-reword { margin-right: auto; }
 .h-prompt-tools { display: flex; gap: 4px; align-items: flex-start; }
 .h-prompt-tools .h-toolbar { flex: 1; min-width: 0; }
 .h-prompt-tools .h-close { margin-left: auto; }
@@ -452,4 +449,3 @@
 .h-editor-ui button.h-send-icon { flex: 0 0 32px; width: 32px; height: auto; display: inline-flex; align-items: center; justify-content: center; padding: 6px; background: var(--accent); border-color: #474e5e; color: var(--fg); }
 .h-editor-ui button.h-send-icon:hover:not(:disabled) { background: var(--accent-hover); border-color: #697185; }
 .h-send-icon svg { width: 20px; height: 20px; }
-.h-prompt-footer:has(.h-reword[hidden]) { display: none; }

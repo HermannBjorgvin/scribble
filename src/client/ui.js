@@ -351,14 +351,7 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
   );
   const authorChip = h('span', { class: 'h-author' }, authorSelect);
   authorSelect.addEventListener('change', () => applyAuthor(authorSelect.value));
-  const reword = h('button', { type: 'button', class: 'h-reword', text: 'Reword', title: 'Prepare a rewording request', onclick: () => {
-    const input = ask.querySelector('textarea');
-    input.value = 'Reword this selection for clarity while keeping its meaning and voice. Do not add facts. Label reworded human text as reworded; preserve existing authorship on unchanged words.';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-    input.focus();
-  } });
-  reword.addEventListener('mousedown', event => event.preventDefault());
-  const mainRow = h('div', { class: 'h-row' }, formatRow, authorChip);
+  const mainRow = h('div', { class: 'h-row' }, formatRow);
   const linkRow = h('div', { class: 'h-row', hidden: true });
   toolbar.append(mainRow, linkRow);
   toolbar.addEventListener('mousedown', (event) => {
@@ -374,7 +367,6 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     const { from, to, empty } = active.state.selection;
     if (active.state.selection.node) return (toolbar.hidden = true);
     if (empty && !caretMode) return (toolbar.hidden = true);
-    reword.hidden = empty;
     const marks = active.schema.marks;
     formatRow.hidden = empty || !marks.bold;
     linkButton.hidden = !marks.link;
@@ -385,6 +377,13 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     });
     const list = authorshipIn(active.state, from, to);
     const pasted = pasteHint && pasteHint.editor === active;
+    const heldField = active.field && session.held?.includes(active.field);
+    // Attribution is automatic during ordinary editing. Only ask for a choice
+    // when pasted text has no known origin or a single-value field cannot save.
+    if (pasted || heldField) {
+      authorSelect.setAttribute('aria-label', pasted ? 'Pasted text origin' : 'Field authorship');
+      mainRow.append(authorChip);
+    } else authorChip.remove();
     authorPlaceholder.textContent = pasted ? 'Pasted text: choose origin' : describe(list);
     authorPlaceholder.hidden = !pasted && list.length === 1;
     authorSelect.value = !pasted && list.length === 1 ? list[0].kind : '';
@@ -548,11 +547,9 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     };
     instruction.addEventListener('input', remember);
     const send = sendControl(!agent.destination);
-    reword.hidden = target.type === 'artifact' || selection.empty;
     ask.replaceChildren(
       h('div', { class: 'h-prompt-tools' }, toolbar, h('button', { type: 'button', class: 'h-close', text: '×', 'aria-label': 'Close prompt', onclick: () => { closeAsk(); editor.commands.focus(undefined, { scrollIntoView: false }); } })),
-      h('div', { class: 'h-prompt-input' }, instruction, send),
-      h('div', { class: 'h-prompt-footer' }, reword)
+      h('div', { class: 'h-prompt-input' }, instruction, send)
     );
     ask.onsubmit = async (event) => {
       event.preventDefault();
@@ -746,6 +743,7 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     fallback() { panel.hidden = true; root.append(panel); indicator.hidden = false; },
   });
   session.on('status', () => {
+    if (active) updateToolbar();
     renderIndicator();
     if (!panel.hidden) renderPanel();
   });

@@ -12,14 +12,14 @@ In my mind this builds trust and if you don't include any AI disclosure on your 
 
 ## Editing
 
-Click into a paragraph to edit it. The floating prompt opens beside your cursor; selecting text focuses it. **Reword** prepares a request for you to send. You can accept or reject the agent’s replacement on the page.
+Click into a paragraph to edit it. The floating prompt opens beside your cursor; selecting text focuses it. You can accept or reject the agent’s replacement on the page.
 
 The main panel has a prompt for the whole post. These requests let the agent edit the file directly; its reply appears in the request history.
 
 Drafts are saved in the browser tab. **Save** or **Ctrl/⌘ S** writes the Markdown file.
 **Preview** saves and opens the page without editing controls, so you can try interactive content. Uncheck **Preview** to return to editing.
 
-<img src="./docs/assets/editing.jpg" width="760" alt="Close-up of the formatting tools, authorship dropdown and agent prompt: Shorten this sentence. Keep the casual tone." />
+<img src="./docs/assets/editing.jpg" width="760" alt="Close-up of the formatting tools and agent prompt: Shorten this sentence. Keep the casual tone." />
 
 An agent can propose diagrams, HTML or interactive elements at your cursor, too.
 You review them in the article before accepting. Proposal previews don't run scripts;
@@ -28,7 +28,7 @@ block lets you ask the agent to edit its source.
 
 ## AI & human authorship attribution
 
-Authorship labels apply to individual words or whole passages. Scribble marks typing as human writing and keeps the attribution attached to accepted agent suggestions. You can change a label.
+Authorship labels apply to individual words or whole passages. Scribble marks typing as human writing and keeps the attribution attached to accepted agent suggestions.
 
 ![A fictional post with a colour key: no highlight for original human wording, gray for AI rewording, yellow for AI writing with human input, and blue for entirely AI-generated text.](./docs/assets/authorship.jpg)
 

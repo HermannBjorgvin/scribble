@@ -22,6 +22,8 @@ test('Ctrl+Enter twice in the Ask prompt sends once', async () => {
   await new Promise(r => setTimeout(r, 0));
   handlers.focus();
   field.view.dom.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: '.', ctrlKey: true, bubbles: true }));
+  assert.equal(document.querySelector('.h-ask select'), null);
+  assert.equal(document.querySelector('.h-reword'), null);
   const textarea = document.querySelector('.h-ask textarea');
   textarea.value = 'Shorten this';
   const enter = () => textarea.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true, bubbles: true, cancelable: true }));
