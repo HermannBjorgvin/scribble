@@ -19,7 +19,7 @@ The main panel has a prompt for the whole post. These requests let the agent edi
 Drafts are saved in the browser tab. **Save** or **Ctrl/⌘ S** writes the Markdown file.
 **Preview** saves and opens the page without editing controls, so you can try interactive content. Uncheck **Preview** to return to editing.
 
-![A fictional gardening post with text selected and the formatting controls and agent prompt open.](./docs/assets/editing.png)
+<img src="./docs/assets/editing.jpg" width="760" alt="Close-up of the formatting tools, authorship dropdown and agent prompt: Shorten this sentence. Keep the casual tone." />
 
 An agent can propose diagrams, HTML or interactive elements at your cursor, too.
 You review them in the article before accepting. Proposal previews don't run scripts;
