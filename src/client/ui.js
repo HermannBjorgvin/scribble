@@ -454,7 +454,9 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
       if (editor === active && active.state.selection.empty) { toolbar.hidden = true; closeAsk(); }
     });
     editor.view.dom.addEventListener('pointerup', (event) => {
-      if (event.target.closest?.('[data-h-editor]')) return;
+      // The page-level data-h-editor marker also lives on <html>. Ignore only
+      // actual editor chrome, including proposals embedded inside the article.
+      if (event.target.closest?.('.h-editor-ui')) return;
       if (event.target.closest?.('.editor-rich') && event.target.closest('button, a, input, select, textarea, iframe, summary, label, canvas, video, audio')) return;
       caretMode = true;
       active = editor;
