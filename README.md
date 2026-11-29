@@ -1,4 +1,8 @@
-![Scribble](./docs/assets/scribble.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/scribble-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/scribble-light.svg" />
+  <img src="./docs/assets/scribble-light.svg" width="768" alt="Scribble — a hand holding a quill, revealing a mechanical arm beneath. In-place editing, Agent agnostic, AI Disclosure." />
+</picture>
 
 # Scribble
 
@@ -19,7 +23,7 @@ Instructions go to your existing Claude Code or Codex session, where the convers
 Drafts are saved in the browser tab. **Save** or **Ctrl/⌘ S** writes the Markdown file.
 **Preview** saves and opens the page without editing controls, so you can try interactive content. Uncheck **Preview** to return to editing.
 
-<img src="./docs/assets/editing.jpg" width="760" alt="Close-up of the formatting tools and agent prompt: Add a diagram comparing routes by distance, hills and places to stop." />
+<img src="./docs/assets/editing.png" width="760" alt="Close-up of the formatting tools and agent prompt: Add a diagram comparing routes by distance, hills and places to stop." />
 
 An agent can propose diagrams, HTML or interactive elements at your cursor, too.
 You review them in the article before accepting. Proposal previews don't run scripts;
@@ -30,9 +34,9 @@ block lets you ask the agent to edit its source.
 
 Authorship labels apply to individual words or whole passages. Scribble marks typing as human writing and keeps the attribution attached to accepted agent suggestions.
 
-![A fictional post with a colour key: no highlight for original human wording, gray for AI rewording, yellow for AI writing with human input, and blue for entirely AI-generated text.](./docs/assets/authorship.jpg)
+<img src="./docs/assets/authorship.png" width="700" alt="A fictional post with a colour key: no highlight for original human wording, gray for AI rewording, yellow for AI writing with human input, and blue for entirely AI-generated text." />
 
-These screenshots use a [sample post](./docs/example-post.md) with illustrative labels. Use the optional renderer, styles and `AuthorshipControl` component for reader-facing highlights and tooltips, or provide your own. [Authorship setup](./docs/authorship.md).
+The screenshots use fictional [editing](./docs/example-post.md) and [authorship](./docs/authorship-example.md) examples with illustrative labels. Use the optional renderer, styles and `AuthorshipControl` component for reader-facing highlights and tooltips, or provide your own. [Authorship setup](./docs/authorship.md).
 
 ## Setup
 
