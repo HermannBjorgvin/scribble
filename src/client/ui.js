@@ -485,16 +485,61 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
   window.addEventListener('resize', () => { if (!ask.hidden) positionAsk(); }, { signal });
 
   // --- artifacts -------------------------------------------------------------------
-  const handle = h('div', { class: 'h-rich-handle', hidden: true });
+  const handle = h('button', { type: 'button', class: 'h-rich-handle', hidden: true });
+  const quill = h('span', { 'aria-hidden': 'true' });
+  // Feather's quill, also used by the Astro toolbar (src/icons/feather.svg).
+  quill.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22M17.5 15H9"/></svg>';
+  handle.append(quill);
   let handleTarget = null;
+  let selectingWithHandle = false;
+  const richTabStops = new Map();
+  function syncRichTabStops() {
+    if (disposed) return;
+    for (const dom of session.body?.view.dom.querySelectorAll('.editor-rich') || []) {
+      if (richTabStops.has(dom)) continue;
+      richTabStops.set(dom, { tab: dom.getAttribute('tabindex'), keys: dom.getAttribute('aria-keyshortcuts') });
+      if (!dom.hasAttribute('tabindex')) dom.tabIndex = 0;
+      dom.setAttribute('aria-keyshortcuts', 'Enter');
+    }
+  }
+  function positionHandle() {
+    if (!handleTarget?.isConnected || (!ask.hidden && askTarget?.dom === handleTarget)) { handle.hidden = true; return; }
+    const rect = handleTarget.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) { handle.hidden = true; return; }
+    // Inside the block, so the pointer can reach the quill without crossing a gap.
+    place(handle, { left: rect.left + 8, right: rect.right - 8, top: rect.top + 8, bottom: rect.top + 8 }, { below: true, align: 'end', gap: 0 });
+  }
   function showHandle(dom) {
     handleTarget = dom;
     const info = session.model.rich[dom.dataset.richBlock];
-    handle.replaceChildren(h('span', { class: 'h-muted', text: info?.label || dom.dataset.richKind }));
-    place(handle, dom.getBoundingClientRect(), { align: 'end', gap: 4 });
+    const label = `Edit ${info?.label || dom.dataset.richKind || 'block'} with agent`;
+    handle.setAttribute('aria-label', label);
+    handle.title = label;
+    positionHandle();
   }
+  function editRichBlock(dom) {
+    if (!dom?.isConnected) return;
+    const srcId = dom.dataset.richBlock;
+    const info = session.model.rich[srcId];
+    let position;
+    session.body.state.doc.descendants((node, pos) => {
+      if (node.type.name === 'richBlock' && node.attrs.srcId === srcId) { position = pos; return false; }
+    });
+    if (position === undefined) return;
+    selectingWithHandle = true;
+    try { session.body.commands.setNodeSelection(position); }
+    finally { selectingWithHandle = false; }
+    openAsk({ type: 'artifact', srcId, kind: dom.dataset.richKind, label: info?.label, dom });
+  }
+  handle.addEventListener('click', () => editRichBlock(handleTarget));
+  // Retain the selection on pointer activation; keyboard activation remains native.
+  handle.addEventListener('mousedown', event => event.preventDefault());
+  syncRichTabStops();
+  session.on('refreshed', syncRichTabStops);
+  session.body?.on?.('update', syncRichTabStops);
   session.on('rich', (selected) => {
     if (!selected) { handle.hidden = true; return; }
+    if (selectingWithHandle) return;
     const { dom, srcId } = selected;
     const info = session.model.rich[srcId];
     later(() => openAsk({ type: 'artifact', srcId, kind: dom.dataset.richKind, label: info?.label, dom }));
@@ -503,13 +548,22 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     const dom = event.target.closest?.('.ProseMirror .editor-rich');
     if (dom) {
       if (dom !== handleTarget || handle.hidden) showHandle(dom);
-    } else if (!handle.contains(event.target) && handleTarget && !handleTarget.classList.contains('is-selected')) {
+    } else if (!handle.contains(event.target) && document.activeElement !== handle && handleTarget && !handleTarget.classList.contains('is-selected')) {
       handle.hidden = true;
       handleTarget = null;
     }
   }, { signal });
-  window.addEventListener('scroll', () => handleTarget && !handle.hidden && place(handle, handleTarget.getBoundingClientRect(), { align: 'end', gap: 4 }), { passive: true, signal });
-  handle.addEventListener('mousedown', (event) => event.preventDefault());
+  document.addEventListener('focusin', event => {
+    if (event.target.matches?.('.ProseMirror .editor-rich')) showHandle(event.target);
+  }, { signal });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.matches?.('.ProseMirror .editor-rich')) {
+      event.preventDefault();
+      editRichBlock(event.target);
+    }
+  }, { capture: true, signal });
+  window.addEventListener('scroll', () => handleTarget && positionHandle(), { passive: true, signal });
+  window.addEventListener('resize', () => handleTarget && positionHandle(), { signal });
 
   // --- ask -------------------------------------------------------------------------
   const ask = h('form', { class: 'h-ask', hidden: true, 'aria-label': 'Agent prompt' });
@@ -766,7 +820,7 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     if (saved.target.type !== 'artifact' || dom) later(() => openAsk({ ...saved.target, dom }, { focus: false, text: saved.instruction }));
   }
   return {
-    destroy: () => { historyObserver?.disconnect(); historyGeneration++; toolbarPanel?.destroy(); disposed = true; agentSeq++; controller.abort(); clearTimeout(toastTimer); for (const [id, entry] of proposalCards) { session.unpend(session.body, id); entry.card.remove(); } proposalCards.clear(); root.remove(); },
+    destroy: () => { historyObserver?.disconnect(); historyGeneration++; toolbarPanel?.destroy(); disposed = true; agentSeq++; controller.abort(); for (const [dom, original] of richTabStops) { if (original.tab === null) dom.removeAttribute('tabindex'); else dom.setAttribute('tabindex', original.tab); if (original.keys === null) dom.removeAttribute('aria-keyshortcuts'); else dom.setAttribute('aria-keyshortcuts', original.keys); } clearTimeout(toastTimer); for (const [id, entry] of proposalCards) { session.unpend(session.body, id); entry.card.remove(); } proposalCards.clear(); root.remove(); },
     say,
     onAgentEvent,
     externalPaste: ({ editor, from, to }) => {

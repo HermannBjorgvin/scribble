@@ -27,8 +27,8 @@ Drafts are saved in the browser tab. **Save** or **Ctrl/⌘ S** writes the Markd
 
 An agent can propose diagrams, HTML or interactive elements at your cursor, too.
 You review them in the article before accepting. Proposal previews don't run scripts;
-use **Preview** to try the accepted result. Selecting an existing diagram or HTML
-block lets you ask the agent to edit its source.
+use **Preview** to try the accepted result. Hover an existing diagram or embed and click the quill to ask the agent for changes.
+You can also Tab to the block and press Enter.
 
 ## AI & human authorship attribution
 

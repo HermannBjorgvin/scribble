@@ -356,7 +356,10 @@
 .h-ask textarea { min-height: 66px; padding: 9px 10px; border-radius: 6px; line-height: 1.5; }
 .h-prompt-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .h-editor-ui .h-close { border: 0; background: transparent; font-size: 20px; line-height: 1; padding: 0 6px; }
-.h-rich-handle { pointer-events: none; }
+.h-editor-ui .h-rich-handle { display: grid; place-items: center; width: 34px; height: 34px; padding: 7px; border-radius: 8px; background: var(--bg); box-shadow: 0 2px 8px #0004; }
+.h-editor-ui .h-rich-handle[hidden] { display: none; }
+.h-rich-handle span, .h-rich-handle svg { display: block; width: 18px; height: 18px; }
+.ProseMirror .editor-rich:focus-visible { outline: 2px solid currentColor; }
 @media (max-width: 1280px) {
   .h-dock { top: auto; bottom: 12px; }
 }
