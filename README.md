@@ -1,8 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/scribble-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/scribble-light.svg" />
-  <img src="./docs/assets/scribble-light.svg" width="768" alt="Scribble — a hand holding a quill, revealing a mechanical arm beneath. In-place editing, Agent agnostic, AI Disclosure." />
-</picture>
+<img src="./docs/assets/scribble.svg" width="960" alt="Scribble in pixel art. A hand with exposed wiring at the wrist writes on a wax-sealed scroll with a blue quill under a starry sky." />
 
 # Scribble
 
