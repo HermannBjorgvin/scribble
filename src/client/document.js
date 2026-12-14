@@ -1,6 +1,9 @@
+import { comparableBreak } from '../schema.mjs';
+
 // Markdown spelling and generated anchors are not edits. Content, provenance,
 // links and rich source IDs must still match exactly during draft recovery.
 export function recoveryDocument(node) {
+  if (node.type === 'hardBreak') return comparableBreak(node);
   const next = { ...node };
   if (node.attrs) {
     next.attrs = { ...node.attrs };

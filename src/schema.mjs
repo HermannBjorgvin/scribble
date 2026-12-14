@@ -76,6 +76,16 @@ export const Authorship = Mark.create({
   },
 });
 
+// Tiptap can insert an unmarked hard break. Markdown parsing gives it the
+// surrounding authorship, even though there are no words to attribute.
+// Compare breaks without this derived mark, retaining links and formatting.
+export function comparableBreak(node) {
+  if (node.type !== 'hardBreak' || !node.marks) return node;
+  const result = { ...node, marks: node.marks.filter((mark) => mark.type !== 'authorship') };
+  if (!result.marks.length) delete result.marks;
+  return result;
+}
+
 // Markdown soft line breaks keep hard-wrapped source lines byte-identical.
 export const SoftBreak = Node.create({
   name: 'softBreak',

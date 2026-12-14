@@ -12,7 +12,7 @@ import MarkdownIt from 'markdown-it';
 import container from 'markdown-it-container';
 import { getSchema } from '@tiptap/core';
 import { lineOffsets, lineSlice, segmentLines, segmentTree, sourceId } from './segments.mjs';
-import { authorshipKinds, bodyExtensions, fieldExtensions } from './schema.mjs';
+import { authorshipKinds, bodyExtensions, comparableBreak, fieldExtensions } from './schema.mjs';
 
 // The authorship Markdown dialect: CommonMark with raw HTML and linkify,
 // `::: human|reworded|mixed|agent [MODEL]` containers, and
@@ -505,7 +505,7 @@ function semantic(json) {
 }
 function collapse(json) {
   // Adjacent text and soft breaks compare as one run of text.
-  if (!json.content) return json;
+  if (!json.content) return comparableBreak(json);
   const content = [];
   for (const child of json.content.map(collapse)) {
     const prev = content.at(-1);

@@ -176,3 +176,29 @@ test('frontmatter edits change only their lines', () => {
   assert.equal(lines(deck)[3], 'description: "A <span data-author=\\"human\\">human</span> deck, edited."');
   assert.equal(bodySchema.nodeFromJSON(post.body.doc).childCount, 4);
 });
+
+test('two Shift+Enter breaks followed by a link survive saving and draft recovery', async () => {
+  const { recoveryDocument } = await import('../src/client/document.js');
+  const post = parsePost(fixture);
+  const doc = structuredClone(post.body.doc);
+  const paragraph = doc.content[1].content[0];
+  const human = { type: 'authorship', attrs: { kind: 'human', model: '' } };
+  const link = { type: 'link', attrs: { href: 'https://astro.build/', title: null, markup: null } };
+  paragraph.content = [
+    { type: 'text', text: 'First line.', marks: [human] },
+    { type: 'hardBreak' },
+    { type: 'hardBreak' },
+    { type: 'text', text: 'Built with ', marks: [human] },
+    { type: 'text', text: 'Astro', marks: [human, link] },
+  ];
+  const saved = applyEdit(post, { doc });
+  assert.ok(saved.includes('[Astro](https://astro.build/)'));
+  const reopened = parsePost(saved);
+  assert.equal(reopened.body.unsupported.length, 0);
+  const recover = (block) => bodySchema.nodeFromJSON(recoveryDocument(block));
+  const after = reopened.body.doc.content[1].content[0];
+  assert.ok(recover(paragraph).eq(recover(after)));
+  assert.equal(applyEdit(reopened, { doc: reopened.body.doc }), saved);
+  after.content.at(-1).marks.find((mark) => mark.type === 'authorship').attrs.kind = 'agent';
+  assert.ok(!recover(paragraph).eq(recover(after)));
+});
