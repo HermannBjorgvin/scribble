@@ -388,7 +388,7 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     authorPlaceholder.hidden = !pasted && list.length === 1;
     authorSelect.value = !pasted && list.length === 1 ? list[0].kind : '';
     authorChip.dataset.kind = list.length === 1 ? list[0].kind : 'many';
-    toolbar.hidden = false;
+    toolbar.hidden = formatRow.hidden && !pasted && !heldField && linkRow.hidden;
   }
 
   function applyAuthor(kind) {
@@ -589,7 +589,7 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     const previous = session.prompt;
     const sameTarget = previous && previous.field === (editor.field || null) && previous.from === selection.from && previous.to === selection.to && previous.target?.srcId === target.srcId;
     const instruction = h('textarea', {
-      rows: 2, placeholder: 'Describe an edit or something to add…',
+      rows: 1, placeholder: 'Ask for an edit…',
       'aria-label': 'Instruction for the agent', required: true,
     });
     instruction.value = text ?? ((sameTarget || previous?.needsTarget) && previous?.target?.type !== 'post' ? previous.instruction : '');
@@ -603,9 +603,14 @@ export function createUI({ session, slug, labels = defaultLabels, toolbar: useDe
     };
     instruction.addEventListener('input', remember);
     const send = sendControl(!agent.destination);
+    const dismiss = h('button', {
+      type: 'button', class: 'h-close', text: '×', title: 'Close prompt (Esc)', 'aria-label': 'Close prompt',
+      onclick: () => { closeAsk(); editor.commands.focus(undefined, { scrollIntoView: false }); },
+    });
     ask.replaceChildren(
-      h('div', { class: 'h-prompt-tools' }, toolbar, h('button', { type: 'button', class: 'h-close', text: '×', 'aria-label': 'Close prompt', onclick: () => { closeAsk(); editor.commands.focus(undefined, { scrollIntoView: false }); } })),
-      h('div', { class: 'h-prompt-input' }, instruction, send)
+      h('div', { class: 'h-prompt-input' },
+        h('span', { class: 'h-prompt-quill', 'aria-hidden': 'true' }), instruction, send, dismiss),
+      toolbar
     );
     ask.onsubmit = async (event) => {
       event.preventDefault();

@@ -270,11 +270,6 @@
   gap: 6px;
   padding: 8px;
 }
-.h-ask textarea {
-  width: 100%;
-  box-sizing: border-box;
-  resize: vertical;
-}
 .h-preview {
   max-height: 40vh;
   overflow: auto;
@@ -350,11 +345,8 @@
 .h-editor-ui :is(button, input, textarea, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .h-dock .h-indicator { position: static; opacity: 1; }
 .h-dock .h-indicator[hidden] { display: none; }
-.h-ask { padding: 12px; gap: 10px; border-radius: 10px; box-shadow: 0 8px 32px rgb(0 0 0 / 0.18); max-height: calc(100dvh - 24px); overflow: auto; }
 .h-ask .h-toolbar { position: static; border: 0; box-shadow: none; padding: 0; background: transparent; }
 .h-ask .h-toolbar .h-row { gap: 6px; }
-.h-ask textarea { min-height: 66px; padding: 9px 10px; border-radius: 6px; line-height: 1.5; }
-.h-prompt-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .h-editor-ui .h-close { border: 0; background: transparent; font-size: 20px; line-height: 1; padding: 0 6px; }
 .h-editor-ui .h-rich-handle { display: grid; place-items: center; width: 34px; height: 34px; padding: 7px; border-radius: 8px; background: var(--bg); box-shadow: 0 2px 8px #0004; }
 .h-editor-ui .h-rich-handle[hidden] { display: none; }
@@ -407,17 +399,9 @@
 .h-request button { justify-self: start; }
 .h-agent-note { font-style: normal; color: #bfc1c9; white-space: pre-wrap; }
 .h-panel > .h-disclosure { padding-bottom: 6px; }
-.h-ask { padding: 10px; gap: 8px; border-radius: 10px; box-shadow: 0 12px 32px #0005; }
 .h-ask .h-fmt, .h-editor-ui .h-close { background: transparent; border-color: transparent; }
 .h-ask .h-fmt:hover:not(:disabled), .h-editor-ui .h-close:hover:not(:disabled) { background: #343841; }
 .h-ask .h-fmt[aria-pressed='true'] { background: #343841; border-color: #697185; }
-.h-prompt-tools { display: flex; gap: 4px; align-items: flex-start; }
-.h-prompt-tools .h-toolbar { flex: 1; min-width: 0; }
-.h-prompt-tools .h-close { margin-left: auto; }
-.h-prompt-tools .h-fmt { min-width: 24px; padding-inline: 5px; }
-.h-prompt-tools .h-author { flex: 1; min-width: 0; }
-.h-prompt-tools .h-author select { width: 100%; max-width: none; font-size: 12px; }
-.h-prompt-tools .h-toolbar .h-row { flex-wrap: nowrap; gap: 4px; }
 .h-history { position: relative; border-top: 1px solid var(--line); margin-top: 2px; }
 .h-history-scroll { overflow: auto; max-height: min(360px, calc(100dvh - 230px)); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #474e5e transparent; padding-right: 5px; }
 .h-history-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -452,3 +436,55 @@
 .h-editor-ui button.h-send-icon { flex: 0 0 32px; width: 32px; height: auto; display: inline-flex; align-items: center; justify-content: center; padding: 6px; background: var(--accent); border-color: #474e5e; color: var(--fg); }
 .h-editor-ui button.h-send-icon:hover:not(:disabled) { background: var(--accent-hover); border-color: #697185; }
 .h-send-icon svg { width: 20px; height: 20px; }
+
+/* A margin note for the current passage. The field grows as the writer types. */
+.h-editor-ui .h-ask {
+  color-scheme: light dark;
+  color: light-dark(#272622, #f1efea);
+  background: light-dark(#fffefa, #252522);
+  border: 1px solid light-dark(#cdcac2, #53534d);
+  border-radius: 14px;
+  width: min(390px, calc(100vw - 16px));
+  padding: 6px 8px;
+  gap: 0;
+  box-shadow: 0 4px 14px #0002;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+}
+.h-ask .h-prompt-input { align-items: center; gap: 5px; }
+.h-prompt-quill {
+  width: 17px; height: 17px; flex: none; margin-inline: 5px;
+  background: currentColor; opacity: .7;
+  mask: url('../icons/feather.svg') center / contain no-repeat;
+}
+.h-editor-ui .h-ask textarea {
+  field-sizing: content; min-height: 32px; max-height: 8em;
+  background: transparent; color: inherit; border: 0; border-radius: 4px;
+  padding: 6px 2px; resize: none; font: 400 15px/20px system-ui, sans-serif;
+}
+.h-ask textarea::placeholder { color: light-dark(#67665f, #bebdb6); }
+.h-editor-ui .h-ask:has(textarea:focus-visible) { border-color: light-dark(#73736b, #aaa99e); }
+.h-editor-ui .h-ask textarea:focus-visible { outline: none; }
+.h-editor-ui .h-ask .h-send {
+  flex: none; width: 30px; height: 30px; min-height: 0; padding: 6px;
+  border: 0; border-radius: 50%; background: light-dark(#343430, #e4e2d9); color: light-dark(#fffefa, #262622);
+}
+.h-editor-ui .h-ask .h-send:hover:not(:disabled) { background: light-dark(#151512, #fffef7); }
+.h-ask .h-send svg { width: 16px; height: 16px; }
+.h-editor-ui .h-ask .h-close {
+  width: 26px; height: 30px; min-height: 0; padding: 0; border: 0;
+  color: inherit; background: transparent; opacity: .72; font: 20px/1 system-ui, sans-serif;
+}
+.h-editor-ui .h-ask .h-toolbar:not([hidden]) {
+  color: inherit; margin-top: 4px; padding: 4px 1px 0; border-top: 1px solid light-dark(#dedbd4, #454540);
+}
+.h-ask .h-fmt { min-height: 26px; padding: 2px 7px; color: inherit; }
+.h-ask .h-fmt-bold { font-weight: bold; }
+.h-ask .h-fmt-italic { font-style: italic; }
+.h-ask .h-fmt-strike { text-decoration: line-through; }
+.h-editor-ui .h-ask :is(.h-fmt,.h-close):hover,
+.h-editor-ui .h-ask .h-fmt[aria-pressed='true'] { background: light-dark(#eae8e1, #41413c); color: inherit; }
+.h-editor-ui .h-ask [hidden] { display: none; }
+@media (forced-colors: active) {
+  .h-editor-ui .h-ask textarea:focus-visible { outline: 1px solid Highlight; }
+}
